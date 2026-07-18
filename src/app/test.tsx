@@ -1,13 +1,29 @@
 import { useState, useEffect } from 'react';
-import { Phone, CheckCircle, Cpu, Car, Zap, Shield, Clock, Star, Wrench, MessageSquare } from 'lucide-react';
+import { Phone, CheckCircle, Cpu, Car, Zap, Shield, Clock, Star, Wrench, MessageSquare, X } from 'lucide-react';
 import { Button } from './components/ui/button';
+import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import bannerImage from 'figma:asset/fc0dbb58b4cf8c420f85275cec2de9ac9f574f87.png';
+import ecuImg1 from '../imports/5107189682793024781.jpg';
+import tcmImg1 from '../imports/5107189682793024784.jpg';
+import tcmImg2 from '../imports/5107189682793024785.jpg';
+import ignitionImg1 from '../imports/image.png';
+import adasImg1 from '../imports/5107189682793024788.jpg';
+import adasImg2 from '../imports/5107189682793024789.jpg';
+import adasImg3 from '../imports/5107189682793024790.jpg';
+import adasImg4 from '../imports/5107189682793024791.jpg';
+import keyImg1 from '../imports/5107189682793024786.jpg';
+import keyImg2 from '../imports/5107189682793024787.jpg';
+import airbagImg1 from '../imports/5107189682793024778.jpg';
+import airbagImg2 from '../imports/5107189682793024780.jpg';
+import airbagImg3 from '../imports/5107189682793024782.jpg';
+import airbagImg4 from '../imports/5107189682793024783.jpg';
 
 export default function Test() {
   const phoneNumber = '7046802580';
   const formattedPhone = '704-680-2580';
   const smsNumber = '+17046802580';
   const [scrolled, setScrolled] = useState(false);
+  const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,41 +35,47 @@ export default function Test() {
 
   const services = [
     {
-      icon: Cpu,
-      title: 'ECU Programming',
-      description: 'Engine Control Unit programming and reprogramming for all makes',
-      color: 'from-blue-500 to-cyan-500'
-    },
-    {
-      icon: Zap,
-      title: 'TCM & BCM',
-      description: 'Transmission and Body Control Module programming',
-      color: 'from-orange-500 to-yellow-500'
-    },
-    {
       icon: Shield,
-      title: 'ADAS Calibration',
+      title: 'ADAS Radar Calibration',
       description: 'Advanced Driver Assistance Systems calibration services',
-      color: 'from-purple-500 to-pink-500'
-    },
-    {
-      icon: Wrench,
-      title: 'Ignition Lock Repair',
-      description: 'Complete ignition cylinder repair and replacement',
-      color: 'from-green-500 to-emerald-500'
+      color: 'from-purple-500 to-pink-500',
+      images: [adasImg1, adasImg2, adasImg3, adasImg4] as string[]
     },
     {
       icon: Car,
       title: 'Key Programming',
       description: 'Smart keys, transponder keys, and remote programming',
-      color: 'from-red-500 to-orange-500'
+      color: 'from-red-500 to-orange-500',
+      images: [keyImg1, keyImg2] as string[]
+    },
+    {
+      icon: Cpu,
+      title: 'ECU Programming',
+      description: 'Engine Control Unit programming and reprogramming for all makes',
+      color: 'from-blue-500 to-cyan-500',
+      images: [ecuImg1] as string[]
+    },
+    {
+      icon: Zap,
+      title: 'TCM & BCM',
+      description: 'Transmission and Body Control Module programming',
+      color: 'from-orange-500 to-yellow-500',
+      images: [tcmImg1, tcmImg2] as string[]
     },
     {
       icon: Shield,
-      title: 'Airbag Restoration',
+      title: 'Airbag Crash Data Reset',
       description: 'Complete airbag system restoration and reset',
-      color: 'from-indigo-500 to-blue-500'
-    }
+      color: 'from-indigo-500 to-blue-500',
+      images: [airbagImg1, airbagImg2, airbagImg3, airbagImg4] as string[]
+    },
+    {
+      icon: Wrench,
+      title: 'Ignition Lock Repair',
+      description: 'Complete ignition cylinder repair and replacement',
+      color: 'from-green-500 to-emerald-500',
+      images: [ignitionImg1] as string[]
+    },
   ];
 
   const carBrands = [
@@ -112,15 +134,9 @@ export default function Test() {
               <span className="text-sm">Professional Service • Licensed NC #2913</span>
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6">
-              <span className="text-white">Programming &</span>
-              <br />
-              <span className="bg-gradient-to-r from-orange-400 via-yellow-500 to-orange-500 bg-clip-text text-transparent">
-                Locksmith Service
-              </span>
-            </h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl mb-6"><span className="text-white">Charlotte Locksmith &</span><br /><span className="bg-gradient-to-r from-orange-400 via-yellow-500 to-orange-500 bg-clip-text text-transparent">Programming Service</span></h1>
 
-            <p className="text-xl text-white/80 mb-8 max-w-3xl mx-auto">Expert automotive programming and locksmith services for all car makes and models. ECU, TCM, BCM programming, ADAS Radar calibration.</p>
+            
           </div>
 
           {/* Banner Image */}
@@ -130,7 +146,7 @@ export default function Test() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 text-[16px]">
             <a href={`tel:${phoneNumber}`}>
               <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white shadow-2xl shadow-orange-500/50 hover:shadow-orange-500/70 transition-all hover:scale-105 px-8 py-7 text-lg">
                 <Phone className="mr-2 h-6 w-6" />
@@ -139,29 +155,12 @@ export default function Test() {
             </a>
             
             <a href={`sms:${smsNumber}`}>
-              <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white shadow-2xl shadow-blue-500/50 hover:shadow-blue-500/70 transition-all hover:scale-105 px-8 py-7 text-lg">
-                <MessageSquare className="mr-2 h-6 w-6" />
-                Text Us
-              </Button>
+              <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white shadow-2xl shadow-blue-500/50 hover:shadow-blue-500/70 transition-all hover:scale-105 px-8 py-7 text-lg">Send Message                <MessageSquare className="mr-2 h-6 w-6" /></Button>
             </a>
           </div>
 
           {/* Trust Badges */}
-          <div className="flex flex-wrap gap-6 justify-center">
-            <div className="flex items-center gap-2 text-white/80">
-              <div className="w-10 h-10 rounded-lg bg-green-500/20 backdrop-blur-md border border-green-500/30 flex items-center justify-center">
-                <Shield className="w-5 h-5 text-green-400" />
-              </div>
-              <span className="text-sm">Licensed & Insured</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/80">
-              <div className="w-10 h-10 rounded-lg bg-yellow-500/20 backdrop-blur-md border border-yellow-500/30 flex items-center justify-center">
-                <Star className="w-5 h-5 text-yellow-400" />
-              </div>
-              <span className="text-sm">Expert Technicians</span>
-            </div>
-            
-          </div>
+          
         </div>
       </section>
 
@@ -172,18 +171,37 @@ export default function Test() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {services.map((service, index) => (
-              <div 
+              <div
                 key={index}
-                className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:border-white/20"
+                className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-all duration-300 hover:shadow-2xl hover:border-white/20"
               >
-                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
-                  <service.icon className="w-7 h-7 text-white" />
+                {/* Scrollable media strip */}
+                <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-0">
+                  {service.images.map((src, i) => (
+                    <ImageWithFallback
+                      key={i}
+                      src={src as string}
+                      alt={service.title}
+                      className="w-full h-44 object-cover flex-shrink-0 snap-start cursor-zoom-in"
+                      style={{ minWidth: '100%' }}
+                      onClick={() => setLightbox({ images: service.images as string[], index: i })}
+                    />
+                  ))}
                 </div>
-                <h3 className="text-xl text-white mb-2">{service.title}</h3>
-                <p className="text-white/60">{service.description}</p>
-                <div className="mt-4 flex items-center gap-2 text-sm text-orange-400">
-                  <CheckCircle className="w-4 h-4" />
-                  <span>All Makes & Models</span>
+                {/* Scroll indicator dots */}
+                <div className="flex justify-center gap-1.5 pt-2 pb-1">
+                  {service.images.map((_, i) => (
+                    <span key={i} className={`block w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-orange-400' : 'bg-white/20'}`} />
+                  ))}
+                </div>
+                {/* Card content */}
+                <div className="p-5">
+                  <h3 className="text-xl text-white mb-1">{service.title}</h3>
+                  <p className="text-white/60 text-sm">{service.description}</p>
+                  <div className="mt-3 flex items-center gap-2 text-sm text-orange-400">
+                    <CheckCircle className="w-4 h-4" />
+                    <span>All Makes & Models</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -382,6 +400,56 @@ export default function Test() {
           </div>
         </div>
       </footer>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div className="fixed inset-0 z-[100] bg-black/90 flex flex-col">
+          {/* Close button */}
+          <button
+            className="fixed top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+            onClick={() => setLightbox(null)}
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {/* Counter */}
+          <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[101] text-white/60 text-sm">
+            {lightbox.index + 1} / {lightbox.images.length}
+          </div>
+
+          {/* Scrollable image strip */}
+          <div
+            className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none h-full"
+            ref={(el) => {
+              if (el) el.scrollLeft = lightbox.index * el.offsetWidth;
+            }}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              const idx = Math.round(el.scrollLeft / el.offsetWidth);
+              if (idx !== lightbox.index) setLightbox({ ...lightbox, index: idx });
+            }}
+          >
+            {lightbox.images.map((src, i) => (
+              <div key={i} className="flex-shrink-0 w-full h-full flex items-center justify-center snap-start p-4">
+                <ImageWithFallback
+                  src={src}
+                  alt={`Image ${i + 1}`}
+                  className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Dot indicators */}
+          {lightbox.images.length > 1 && (
+            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+              {lightbox.images.map((_, i) => (
+                <span key={i} className={`block w-2 h-2 rounded-full transition-colors ${i === lightbox.index ? 'bg-orange-400' : 'bg-white/30'}`} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
