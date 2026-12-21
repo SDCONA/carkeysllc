@@ -109,7 +109,7 @@ export default function Test() {
                 <Cpu className="w-6 h-6 text-white" />
               </div>
               <div>
-                <div className="text-white text-xl font-semibold">Car Keys</div>
+                <div className="text-white text-xl font-semibold">Car Keys LLC</div>
                 <div className="text-xs text-blue-400">Programming & Locksmith</div>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function Test() {
         <div className="container mx-auto max-w-5xl">
           <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
             <h2 className="text-4xl text-white mb-8 text-center">
-              Why Choose <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Car Keys</span>?
+              Why Choose <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Car Keys LLC</span>?
             </h2>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -342,7 +342,7 @@ export default function Test() {
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center shadow-lg">
                   <Cpu className="w-6 h-6 text-white" />
                 </div>
-                <div className="text-xl text-white">Car Keys</div>
+                <div className="text-xl text-white">Car Keys LLC</div>
               </div>
               <p className="text-white/60 mb-4">
                 Professional programming and locksmith services for all automotive needs in North Carolina.
@@ -392,10 +392,10 @@ export default function Test() {
           {/* Bottom Footer */}
           <div className="pt-8 border-t border-white/10 text-center">
             <p className="text-white/90 mb-2">
-              Car Keys, Licensed and insured locksmith in NC. lic:2913
+              Car Keys LLC, licensed and insured locksmith in NC. lic:2913
             </p>
             <p className="text-white/50 text-sm">
-              © {new Date().getFullYear()} Car Keys. All rights reserved. Serving North Carolina & surrounding areas.
+              © {new Date().getFullYear()} Car Keys LLC. All rights reserved. Serving North Carolina & surrounding areas.
             </p>
           </div>
         </div>
